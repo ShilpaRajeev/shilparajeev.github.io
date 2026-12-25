@@ -101,7 +101,7 @@ nav a:hover {
   margin-top: 25px;
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 14px;
 }
 
 .circle-links a {
@@ -109,8 +109,9 @@ nav a:hover {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 120px;
-  height: 120px;
+  width: 96px;
+  height: 96px;
+  font-size: 0.85rem;
   border-radius: 50%;
   text-decoration: none;
   color: #333;
@@ -133,10 +134,6 @@ nav a:hover {
 
 .circle-resume {
     background-color: var(--salmon-pink);
-}
-
-.circle-blog {
-    background-color: var(--blush);
 }
 
 .circle-contact {
@@ -473,7 +470,7 @@ footer {
   margin-bottom: 15px;
 }
 
-.home-sections section > p a {
+.home-sections section > p a, .highlights a {
   color: var(--raspberry-rose);
 }
 
