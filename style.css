@@ -100,22 +100,35 @@ nav a:hover {
 .circle-links {
   margin-top: 25px;
   display: flex;
-  gap: 25px;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-.circle-resume, .circle-blog, .circle-contact {
+.circle-links a {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 140px;
-  height: 140px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   text-decoration: none;
   color: #333;
   font-weight: bold;
   transition: all 0.3s ease;
   box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.circle-projects {
+    background-color: var(--platinum);
+}
+
+.circle-life {
+    background-color: var(--chocolate-cosmos);
+}
+
+.circle-links .circle-life, .circle-links .circle-contact {
+    color: #fff;
 }
 
 .circle-resume {
@@ -130,7 +143,9 @@ nav a:hover {
     background-color: var(--raspberry-rose);
 }
 
-.circle-resume:hover, .circle-blog:hover , .circle-contact:hover {
+.circle-links a:hover,
+.circle-links .circle-life:hover,
+.circle-links .circle-contact:hover {
   background-color: var(--french-gray-2);
   color: #000;
   transform: scale(1.1);
@@ -235,14 +250,9 @@ footer {
 
   nav {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .circle-links {
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
   }
 
   footer {
@@ -262,7 +272,7 @@ footer {
     height: 220px;
   }
 
-  .circle-resume, .circle-blog, .circle-contact {
+  .circle-links a {
     width: 100px;
     height: 100px;
     font-size: 0.8rem;
@@ -405,4 +415,74 @@ footer {
 /* Apply animation to intro section */
 .intro-section {
   animation: swipeUp 1s ease-out forwards;
+}
+
+/* Projects and Life pages */
+.page-intro {
+  margin: -20px 0 40px;
+  color: #555;
+}
+
+.project {
+  margin-bottom: 50px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--french-gray-2);
+}
+
+.project:last-child {
+  border-bottom: none;
+}
+
+.project h2, .life-section h2 {
+  margin: 0 0 5px;
+  font-size: 1.4rem;
+  color: var(--raspberry-rose);
+}
+
+.project-meta, .project-tags {
+  margin-top: 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.project li, .life-section li {
+  margin-bottom: 8px;
+}
+
+.life-section {
+  margin-bottom: 40px;
+}
+
+.resume-container a {
+  color: var(--raspberry-rose);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.project table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.project th, .project td {
+  padding: 6px 18px 6px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--platinum);
+}
+
+@media (max-width: 600px) {
+  .resume-container {
+    margin: 40px auto;
+    padding: 0;
+  }
+
+  .timeline-item {
+    flex-direction: column;
+  }
+
+  .timeline-date {
+    flex: none;
+  }
 }
