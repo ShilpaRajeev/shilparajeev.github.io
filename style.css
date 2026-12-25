@@ -120,14 +120,14 @@ nav a:hover {
 }
 
 .circle-projects {
-    background-color: var(--platinum);
+    background-color: #efb8ba;
 }
 
 .circle-life {
-    background-color: var(--chocolate-cosmos);
+    background-color: #e07d8c;
 }
 
-.circle-links .circle-life, .circle-links .circle-contact {
+.circle-links .circle-contact {
     color: #fff;
 }
 
@@ -144,7 +144,6 @@ nav a:hover {
 }
 
 .circle-links a:hover,
-.circle-links .circle-life:hover,
 .circle-links .circle-contact:hover {
   background-color: var(--french-gray-2);
   color: #000;
@@ -154,7 +153,7 @@ nav a:hover {
 /* Footer */
 footer {
   display: flex;
-  justify-content: space-between; /* evenly spaced */
+  justify-content: space-evenly;
   align-items: center;
   background-color: var(--antiflash-white);
   padding-top: 35px;
@@ -333,8 +332,10 @@ footer {
 
 .timeline-date {
   flex: 0 0 150px;
+  padding-right: 15px;
+  box-sizing: border-box;
   font-weight: bold;
-  color: var(--french-gray-2);
+  color: #666;
 }
 
 .timeline-content {
@@ -423,29 +424,26 @@ footer {
   color: #555;
 }
 
-.project {
-  margin-bottom: 50px;
-  padding-bottom: 30px;
-  border-bottom: 1px solid var(--french-gray-2);
+.projects .timeline-item {
+  margin-bottom: 40px;
 }
 
-.project:last-child {
-  border-bottom: none;
+.projects .timeline-content p {
+  margin-bottom: 8px;
 }
 
-.project h2, .life-section h2 {
+.projects .timeline-content .project-meta {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.life-section h2 {
   margin: 0 0 5px;
   font-size: 1.4rem;
   color: var(--raspberry-rose);
 }
 
-.project-meta, .project-tags {
-  margin-top: 0;
-  font-size: 0.85rem;
-  color: #666;
-}
-
-.project li, .life-section li {
+.life-section li {
   margin-bottom: 8px;
 }
 
@@ -457,19 +455,124 @@ footer {
   color: var(--raspberry-rose);
 }
 
-.table-wrap {
-  overflow-x: auto;
+/* Home page sections */
+.home-sections {
+  max-width: 900px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+  color: #333;
 }
 
-.project table {
-  border-collapse: collapse;
+.home-sections section {
+  margin-bottom: 50px;
+}
+
+.home-sections h2 {
+  font-size: 1.5rem;
+  color: var(--raspberry-rose);
+  margin-bottom: 15px;
+}
+
+.home-sections section > p a {
+  color: var(--raspberry-rose);
+}
+
+.highlights {
+  padding-left: 20px;
+}
+
+.highlights li {
+  margin-bottom: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: #fff;
+  border-top: 4px solid var(--salmon-pink);
+  border-radius: 6px;
+  color: #333;
+  text-decoration: none;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: border-color 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--raspberry-rose);
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.card p {
+  margin: 0 0 15px;
   font-size: 0.9rem;
 }
 
-.project th, .project td {
-  padding: 6px 18px 6px 0;
-  text-align: left;
-  border-bottom: 1px solid var(--platinum);
+.card span {
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--raspberry-rose);
+}
+
+.career {
+  list-style: none;
+  padding: 0;
+}
+
+.career li {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.career span {
+  flex: 0 0 150px;
+  font-weight: bold;
+  color: #666;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 10px 0;
+}
+
+.skills dt {
+  font-weight: bold;
+}
+
+.skills dd {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.timeline-content ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.timeline-content li {
+  margin-bottom: 5px;
+}
+
+.intro-text .availability {
+  color: var(--raspberry-rose);
 }
 
 @media (max-width: 600px) {
@@ -484,5 +587,26 @@ footer {
 
   .timeline-date {
     flex: none;
+  }
+
+  .home-sections {
+    padding: 0;
+  }
+
+  .career li {
+    flex-direction: column;
+  }
+
+  .career span {
+    flex: none;
+  }
+
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .skills dd {
+    margin-bottom: 12px;
   }
 }

@@ -22,67 +22,54 @@
       <span>|</span>
       <a href="life.html">Life</a>
       <span>|</span>
-      <a href="https://shilparajeev.substack.com" target="_blank">Blog</a>
-      <span>|</span>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
 
 <main class="resume-container">
   <h1 class="resume-heading">Projects</h1>
-  <p class="page-intro">Academic work from my Master’s at Politecnico di Milano: what each project was about, what I did, and what came out of it.</p>
 
-  <article class="project">
-    <h2>Classifying galaxies, with aliens in the data</h2>
-    <p class="project-meta">Artificial Neural Networks and Deep Learning challenge · 2026 · Team of 4, “The Overfitters”</p>
-    <p>A Kaggle competition to sort 256×256 galaxy images into 10 shapes, from 4,328 labelled training images. The catch: the training data had been tampered with.</p>
-    <ul>
-      <li><strong>Checking the data first.</strong> We found 332 images with a cartoon alien pasted over the galaxy, and 983 noisier copies of other images, almost all with the label switched to a similar class. We kept each galaxy and its copies in the same validation fold, so our scores stayed honest.</li>
-      <li><strong>Modelling.</strong> We fine-tuned ConvNeXt, CLIP ConvNeXt and DINOv2, trained them further on pseudo-labelled test images, and averaged their predictions.</li>
-      <li><strong>My part.</strong> The team shared the data analysis, design decisions and training. In the final round I retrained the two CLIP models on all the labelled data for the ensemble.</li>
-    </ul>
-    <p class="project-result"><strong>Result:</strong> 0.8816 weighted F1 on the public leaderboard with one of our two final submissions. We had a 0.8832 too, but didn’t select it because we couldn’t back it up with validation.</p>
-    <p class="project-tags">Python · PyTorch · timm · Kaggle</p>
-  </article>
+  <section class="timeline projects">
+    <h2>Academic Projects</h2>
 
-  <article class="project">
-    <h2>ChatDDT: reading Italian delivery notes</h2>
-    <p class="project-meta">Polimi Data Scientists (PMDS) · 2026 · Team project</p>
-    <p>Italian companies exchange goods with a <em>Documento di Trasporto</em> (DDT), and every supplier lays theirs out differently. ChatDDT turns DDT and invoice PDFs into structured data using Gemini, then validates the output and asks the model to correct its own mistakes.</p>
-    <ul>
-      <li><strong>Extraction.</strong> I added few-shot examples to the prompts and split DDT and invoice parsing into separate paths, each with its own schema.</li>
-      <li><strong>Research.</strong> I tested Docling, DETR (Table Transformer) and Google Document AI on our documents and wrote up whether to adopt each one. Docling and DETR were a no: both struggled with the borderless tables common in DDTs. Document AI was a partial yes.</li>
-    </ul>
-    <p class="project-tags">Python · Gemini API · Pydantic · Google Document AI · Docling</p>
-  </article>
-
-  <article class="project">
-    <h2>Teaching a car to drive: PPO vs SAC</h2>
-    <p class="project-meta">Reinforcement learning · 2026 · Team of 2</p>
-    <p>We compared two reinforcement learning algorithms, Proximal Policy Optimization and Soft Actor-Critic, on CarRacing-v3, where an agent learns to steer, accelerate and brake from images alone. My repository covers the SAC side.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th></th><th>PPO</th><th>SAC</th></tr></thead>
-        <tbody>
-          <tr><th>Best mean return</th><td>829.0</td><td>503.9</td></tr>
-          <tr><th>Final mean return</th><td>736.6 ± 191.7</td><td>420.7 ± 266.7</td></tr>
-          <tr><th>Episodes scoring 700+</th><td>80%</td><td>15%</td></tr>
-        </tbody>
-      </table>
+    <div class="timeline-item">
+      <div class="timeline-date">Nov – Dec 2026</div>
+      <div class="timeline-content">
+        <h3 id="galaxy">Galaxy Image Classification – ANNDL Challenge</h3>
+        <p class="project-meta">Team of 4, “The Overfitters” | PyTorch, timm, Kaggle</p>
+        <p>Sorted galaxy images into 10 shapes, using training data that had been tampered with. We found 332 images with a cartoon alien pasted on them and 983 noisy copies, most with the wrong label, then built an ensemble of ConvNeXt, CLIP and DINOv2 models.</p>
+        <p><strong>My part:</strong> shared the data analysis, design decisions and training with the team, and retrained the two CLIP models for the final ensemble.</p>
+        <p><strong>Result:</strong> 0.8816 weighted F1 on the public leaderboard.</p>
+      </div>
     </div>
-    <p class="project-result"><strong>What we learned:</strong> PPO was clearly stronger in our setup, but it wasn’t the last word on SAC. We fixed SAC’s entropy coefficient instead of letting it tune itself, and each run took about five days on a Colab GPU, so we had one run per algorithm. Automatic entropy tuning is the first thing to try next.</p>
-    <p class="project-tags">Python · Stable-Baselines3 · Gymnasium · PyTorch</p>
-    <p><a class="project-link" href="https://github.com/ShilpaRajeev/SoftActorCritic-on-Carracing-v3" target="_blank">SAC code on GitHub →</a></p>
-  </article>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Mar – May 2026</div>
+      <div class="timeline-content">
+        <h3 id="chatddt">ChatDDT – Polimi Data Scientists (PMDS)</h3>
+        <p class="project-meta">Team project | Python, Gemini API, Pydantic, Google Document AI</p>
+        <p>Turns Italian delivery notes (<em>Documento di Trasporto</em>) and invoices from PDFs into structured data. Gemini extracts the fields, then the pipeline validates them and asks the model to correct its mistakes.</p>
+        <p><strong>My part:</strong> added few-shot examples to the prompts, split delivery note and invoice parsing into separate paths, and evaluated Docling, DETR and Google Document AI for the team.</p>
+        <p><strong>Result:</strong> we ruled out Docling and DETR, which struggled with borderless tables, and I recommended Document AI for partial use.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Feb – Apr 2026</div>
+      <div class="timeline-content">
+        <h3 id="car">Self-Driving Car with Reinforcement Learning</h3>
+        <p class="project-meta">Team of 2 | Stable-Baselines3, Gymnasium, PyTorch</p>
+        <p>Compared two algorithms, PPO and Soft Actor-Critic (SAC), on CarRacing-v3, where an agent learns to steer, accelerate and brake from images alone.</p>
+        <p><strong>Result:</strong> PPO reached a best mean return of 829, against 504 for SAC. With one run each and SAC’s entropy setting fixed, automatic entropy tuning is the first thing to try next.</p>
+        <p><a href="https://github.com/ShilpaRajeev/SoftActorCritic-on-Carracing-v3" target="_blank">SAC code on GitHub</a></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 
   <!-- Footer -->
   <footer>
-    <div class="footer-item">
-      <h4>Phone</h4>
-      <p>+39 3339792799</p>
-    </div>
     <div class="footer-item">
       <h4>Email</h4>
       <p>shilparajeev16@gmail.com</p>
